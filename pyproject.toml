@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ml-risk-serving"
+version = "0.1.0"
+description = "End-to-end ML inference service blueprint with FastAPI, Docker, and Streamlit"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26,<2.0",
+    "pandas>=2.1,<3.0",
+    "scikit-learn>=1.4,<1.6",
+    "xgboost>=2.0,<3.0",
+    "joblib>=1.3,<2.0",
+]
+
+[project.optional-dependencies]
+api = [
+    "fastapi>=0.110,<1.0",
+    "uvicorn[standard]>=0.27,<1.0",
+    "pydantic>=2.6,<3.0",
+]
+ui = [
+    "streamlit>=1.32,<2.0",
+    "requests>=2.31,<3.0",
+]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "app*"]

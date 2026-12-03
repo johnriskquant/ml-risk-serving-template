@@ -1,0 +1,27 @@
+# Dockerfile.api
+FROM python:3.11-slim
+
+WORKDIR /workspace
+
+# Prevent Python from writing .pyc files and force unbuffered logs so print/errors appear immediately
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+# XGBoost requires OpenMP (libgomp1) on slim Linux images to run multi-threaded inference
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install package + FastAPI dependencies first (leverages Docker layer caching)
+COPY pyproject.toml .
+COPY src/__init__.py ./src/__init__.py
+COPY app/__init__.py ./app/__init__.py
+RUN pip install --no-cache-dir -e ".[api]"
+
+# Copy application source code and serialized model artifacts
+COPY src/ ./src/
+COPY app/ ./app/
+COPY artifacts/ ./artifacts/
+
+EXPOSE 8000
+
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

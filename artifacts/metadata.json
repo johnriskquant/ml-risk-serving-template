@@ -1,0 +1,44 @@
+{
+  "model_name": "heart_failure_xgb_pipeline",
+  "model_version": "0.1.0",
+  "trained_at_utc": "2026-12-02T22:06:50.709109+00:00",
+  "dataset_sha256": "fdbacf9b704570c5",
+  "n_rows_total": 918,
+  "features": [
+    "Age",
+    "Sex",
+    "ChestPainType",
+    "RestingBP",
+    "Cholesterol",
+    "FastingBS",
+    "RestingECG",
+    "MaxHR",
+    "ExerciseAngina",
+    "Oldpeak",
+    "ST_Slope"
+  ],
+  "cv_metrics_train": {
+    "roc_auc_mean": 0.9329,
+    "roc_auc_std": 0.0315,
+    "pr_auc_mean": 0.9341,
+    "pr_auc_std": 0.0261,
+    "log_loss_mean": 0.3247,
+    "recall_mean": 0.8941,
+    "f1_mean": 0.8816,
+    "accuracy_mean": 0.8665
+  },
+  "holdout_metrics": {
+    "roc_auc": 0.9326,
+    "pr_auc": 0.9339,
+    "log_loss": 0.3204,
+    "recall": 0.902,
+    "f1": 0.8976,
+    "accuracy": 0.8859
+  },
+  "environment": {
+    "python": "3.11.18",
+    "scikit_learn": "1.5.2",
+    "xgboost": "2.1.4",
+    "pandas": "2.3.3"
+  }
+}

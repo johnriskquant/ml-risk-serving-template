@@ -1,0 +1,16 @@
+# Dockerfile.ui
+FROM python:3.11-slim
+
+WORKDIR /workspace
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+# Only install Streamlit and Requests—no heavy ML libraries needed
+RUN pip install --no-cache-dir "streamlit>=1.32,<2.0" "requests>=2.31,<3.0"
+
+COPY ui/ ./ui/
+
+EXPOSE 8501
+
+CMD ["streamlit", "run", "ui/streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0"]
